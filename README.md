@@ -3,16 +3,12 @@
 Kleine Hilfe beim Legen einer Temperatur nach Gehör, ausgelegt für den Orgelbau.
 In der Mitte eines Quintenzirkels pulsiert ein Licht im Takt der Schwebung des
 aktuellen Intervalls – orange bei engen, blau bei weiten Intervallen, ruhig weiß bei
-der reinen Oktave.
+reinen Intervallen.
 
-Drei Stimmzirkel stehen zur Wahl:
+Zwei Stimmzirkel stehen zur Wahl:
 
 - **Quintenzirkel a–a¹ (4′):** zwölf Quinten und Quarten, Tasten a–a¹ auf einem 4′-Register
   (klingend a¹–a², 440–880 Hz).
-- **Steinway e–e¹ (Klavier):** nach Ulrich van Aaken,
-  [„Der Steinway-Stimmzirkel von e–e'“](https://www.ulrich-van-aaken.de/blind/DerSteinwayStimmzirkelvonee)
-  (EUROPIANO 1985). Beginnt mit der Terz f–a, stimmt drei große Terzen direkt und
-  zeigt nach den meisten Schritten Kontrollintervalle („Proben“) mit ihrer Schwebung.
 - **Vallotti:** ungleichstufige Stimmung, im 4′ auf den Tasten D–d (große Oktave; Start auf
   Taste A, dem ersten a von unten, klingend 220 Hz). Die Quinten F–C–G–D–A–E–H sind um je
   1/6 pythagoreisches Komma verengt, H–Fis–Cis–Gis–Dis–B–F sind rein. Bei reinen
@@ -33,8 +29,8 @@ Einmal mit Internet die Seite öffnen, danach läuft Stimmlicht auch ohne Empfan
 - **iPhone/iPad (Safari):** Teilen-Symbol → **Zum Home-Bildschirm**.
 - **Rechner (Chrome/Edge):** Installieren-Symbol rechts in der Adresszeile.
 
-Nach einer Änderung an der Seite zeigt die App die neue Fassung beim zweiten Öffnen
-(beim ersten wird sie im Hintergrund geholt).
+Nach einer Änderung lädt sich die offene App mit Internet kurz selbst neu und zeigt dann die
+neue Fassung. Dafür muss in `sw.js` die Nummer in `SPEICHER` erhöht werden.
 
 ## Bedienung
 
@@ -43,10 +39,10 @@ Nach einer Änderung an der Seite zeigt die App die neue Fassung beim zweiten Ö
 - **Zirkel wählen:** In der Kopfzeile auf den Zirkelnamen tippen (z. B.
   „Quintenzirkel a–a¹ (4′)“) und einen anderen auswählen. Die Wahl bleibt auf dem Gerät
   gespeichert.
-- **Tastennamen:** Bei den Orgel-Zirkeln (4′) stehen die Namen der Tasten, die man im
-  4′ greift – die Taste a klingt dort mit 440 Hz (= a¹). Beim Steinway-Zirkel (Klavier)
-  sind Taste und Klang gleich. Gerechnet wird immer mit dem klingenden Ton.
-- **Proben ansehen (Steinway, Vallotti):** Jede Probe ist im Ring als innerer Bogen von
+- **Tastennamen:** Es stehen die Namen der Tasten, die man im
+  4′ greift – die Taste a klingt dort mit 440 Hz (= a¹).
+  Gerechnet wird immer mit dem klingenden Ton.
+- **Proben ansehen (Vallotti):** Jede Probe ist im Ring als innerer Bogen von
   Ton zu Ton eingezeichnet (orange = eng, blau = weit). Auf den Bogen oder die
   Probe-Zeile tippen – das Licht pulsiert dann im Takt und in der Farbe dieser Probe,
   ihre beiden Töne leuchten mit, das Hauptintervall wird blasser. Nochmal tippen, aufs
@@ -91,7 +87,7 @@ const KAMMERTON_HZ = 440;   // Vorgabe für a1 in Hz, solange auf dem Gerät nic
 const START_MIDI   = 69;    // Startton des Quintenzirkels, klingend (69 = a1 = Taste a im 4')
 ```
 
-Die Schritte des Steinway-Zirkels stehen weiter unten im Skript in `ZIRKEL.steinway`.
+Die Schritte des Vallotti-Zirkels stehen weiter unten im Skript in `ZIRKEL.vallotti`.
 
 Wert ändern, Datei speichern, erneut hochladen (bzw. direkt auf GitHub über das
 Stift-Symbol bearbeiten) – nach kurzer Zeit ist die Seite aktualisiert.
@@ -104,8 +100,6 @@ Stift-Symbol bearbeiten) – nach kurzer Zeit ist die Seite aktualisiert.
   - Quarte (4:3): `|3 · f_oben − 4 · f_unten|` (weit)
   - große Terz (5:4): `|4 · f_oben − 5 · f_unten|` (weit)
   - kleine Terz (6:5): `|5 · f_oben − 6 · f_unten|` (eng)
-  - große Sexte (5:3): `|3 · f_oben − 5 · f_unten|` (weit)
-  - Oktave (2:1): `|f_oben − 2 · f_unten|` (rein, 0)
 - Helligkeit des Lichts: `|cos(π · Schwebungsrate · t)|`
 
 ### Quintenzirkel a–a¹ (4′)
@@ -126,34 +120,6 @@ Tasten im 4′, Schwebungen für a¹ = 440 Hz:
 | 10 | Quinte c1 – g1 | eng | 1,77 |
 | 11 | Quarte g1 – d1 | weit | 2,65 |
 | 12 | Quinte d1 – a1 | eng | 1,99 |
-
-### Steinway e–e¹ (Klavier)
-
-Taste = Klang, das a ist das kleine a mit 220 Hz.
-
-| Schritt | gestimmt | | Schw./s | Proben (Schw./s) |
-|---|---|---|---|---|
-| 1 | Terz a → f | weit | 6,93 | – |
-| 2 | Quarte a → d1 | weit | 0,99 | Sexte f–d1 weit 7,92 |
-| 3 | Quarte f → b | weit | 0,79 | Terz b–d1 weit 9,25 |
-| 4 | Quinte d1 → g | eng | 0,66 | kleine Terz g–b eng 10,58 |
-| 5 | Quarte g → c1 | weit | 0,89 | Quinte f–c1 eng 0,59 · kleine Terz a–c1 eng 11,87 |
-| 6 | Terz b → fis | weit | 7,34 | – |
-| 7 | Quarte fis → h | weit | 0,84 | Terz g–h weit 7,78 · Sexte f–d1 weit 7,92 |
-| 8 | Quarte h → e1 | weit | 1,12 | Quinte a–e1 eng 0,74 · Terz c1–e1 weit 10,38 · Sexte g–e1 weit 8,89 |
-| 9 | Oktave e1 → e | rein | 0,00 | Quarte e–a weit 0,74 · Quinte e–h eng 0,56 |
-| 10 | Terz e → gis | weit | 6,54 | Terz gis–c1 weit 8,24 |
-| 11 | Quarte gis → cis1 | weit | 0,94 | Terz a–cis1 weit 8,73 · Quinte fis–cis1 eng 0,63 · Sexte e–cis1 weit 7,48 |
-| 12 | Quarte b → es1 | weit | 1,05 | – |
-
-Anmerkungen zur Umsetzung:
-
-- Schritt 4 heißt im Artikel „Quarte abwärts“; d¹ → g ist aber eine Quinte (der
-  Artikel nennt g–d¹ später selbst „Nachbarquint“). Stimmlicht rechnet mit der Quinte.
-- Für Schritt 11 nennt der Artikel nur „Terz, Quint und Sext“; gewählt sind a–cis¹,
-  fis–cis¹ und e–cis¹.
-- Proben, die der Artikel als Vergleich zu früheren Schritten nennt, sind nur
-  teilweise übernommen (höchstens drei pro Schritt).
 
 ### Vallotti
 

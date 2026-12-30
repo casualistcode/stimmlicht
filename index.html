@@ -413,9 +413,7 @@
     3:  { art: "kleine Terz", oben: 6, unten: 5 },
     4:  { art: "Terz",        oben: 5, unten: 4 },
     5:  { art: "Quarte",      oben: 4, unten: 3 },
-    7:  { art: "Quinte",      oben: 3, unten: 2 },
-    9:  { art: "Sexte",       oben: 5, unten: 3 },
-    12: { art: "Oktave",      oben: 2, unten: 1 }
+    7:  { art: "Quinte",      oben: 3, unten: 2 }
   };
 
   // Quintenzirkel innerhalb der Temperaturoktave:
@@ -460,28 +458,6 @@
       unten: START_MIDI, oben: START_MIDI + 12,
       bezugston: START_MIDI,
       folge: quintenFolge()
-    },
-    // Steinway-Stimmzirkel von e–e¹ nach Ulrich van Aaken (EUROPIANO 1985):
-    // mit drei großen Terzen und Kontrollintervallen („Proben“) nach jedem Schritt.
-    steinway: {
-      titel: "Steinway",
-      tonnamen: ["c", "cis", "d", "es", "e", "f", "fis", "g", "gis", "a", "b", "h"],
-      unten: 52, oben: 64,
-      bezugston: 57,
-      folge: [
-        { von: 57, nach: 53, proben: [] },                               //  1 Terz a → f
-        { von: 57, nach: 62, proben: [[53, 62]] },                       //  2 Quarte a → d¹ · Sexte f–d¹
-        { von: 53, nach: 58, proben: [[58, 62]] },                       //  3 Quarte f → b · Terz b–d¹
-        { von: 62, nach: 55, proben: [[55, 58]] },                       //  4 Quarte d¹ → g · kleine Terz g–b
-        { von: 55, nach: 60, proben: [[53, 60], [57, 60]] },             //  5 Quarte g → c¹ · Quinte f–c¹, kleine Terz a–c¹
-        { von: 58, nach: 54, proben: [] },                               //  6 Terz b → fis
-        { von: 54, nach: 59, proben: [[55, 59], [53, 62]] },             //  7 Quarte fis → h · Terz g–h, Sexte f–d¹
-        { von: 59, nach: 64, proben: [[57, 64], [60, 64], [55, 64]] },   //  8 Quarte h → e¹ · Quinte a–e¹, Terz c¹–e¹, Sexte g–e¹
-        { von: 64, nach: 52, proben: [[52, 57], [52, 59]] },             //  9 Oktave e¹ → e · Quarte e–a, Quinte e–h
-        { von: 52, nach: 56, proben: [[56, 60]] },                       // 10 Terz e → gis · Terz gis–c¹
-        { von: 56, nach: 61, proben: [[57, 61], [54, 61], [52, 61]] },   // 11 Quarte gis → cis¹ · Terz a–cis¹, Quinte fis–cis¹, Sexte e–cis¹
-        { von: 58, nach: 63, proben: [] }                                // 12 Quarte b → es¹
-      ]
     },
     // Vallotti im 4', Tasten D–d (klingend d–d¹): von Taste A (erstes a von unten, klingt 220 Hz)
     // aus Terz, Quarte und Quinte abwärts – gut hörbar mit 3 / 1,5 / 1 Schwebungen –, dann von F
